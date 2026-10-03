@@ -1,1 +1,8 @@
-
+~ $ curl -sI http://192.168.1.1                   HTTP/1.1 400 Bad Request
+Connection: close
+Content-Type: text/html; charset=iso-8859-1
+X-Content-Type-Options: nosniff                   X-XSS-Protection: 1; mode=block
+X-Frame-Options: SAMEORIGIN
+Content-Security-Policy: frame-ancestors 'self';
+Cache-Control: no-cache,no-store
+Pragma: no-cache
