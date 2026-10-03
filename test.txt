@@ -1,3 +1,4 @@
+1:
 ~ $ curl -sI http://192.168.1.1                   HTTP/1.1 400 Bad Request
 Connection: close
 Content-Type: text/html; charset=iso-8859-1
@@ -6,3 +7,84 @@ X-Frame-Options: SAMEORIGIN
 Content-Security-Policy: frame-ancestors 'self';
 Cache-Control: no-cache,no-store
 Pragma: no-cache
+
+2:
+~ $ nmap --script=ssl-cert -p 443 192.168.1.1
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-10-03 16:46 -0300
+Nmap scan report for 192.168.1.1
+Host is up (0.0066s latency).
+
+PORT    STATE SERVICE
+443/tcp open  https
+| ssl-cert: Subject: commonName=192.168.1.1/organizationName=ZTE/stateOrProvinceName=JiangSu/countryName=CN
+| Issuer: organizationName=ZTE/stateOrProvinceName=JiangSu/countryName=CN
+| Public Key type: rsa
+| Public Key bits: 2048
+| Signature Algorithm: sha512WithRSAEncryption
+| Not valid before: 2019-11-15T01:57:17
+| Not valid after:  2036-04-19T01:57:17
+| MD5:     c7e7 27d0 8456 243c 79c0 7dbf 6f1b 76a8| SHA-1:   d4c0 dbca 4ba2 ca6a 3c80 816d 6ea5 272f 7e7b cdb6
+|_SHA-256: a3d4 8b68 966a dfcc c9ad 0e29 d135 e991 74da 6cef 4aec b648 db75 8acf b7ae ea90
+                                                  Nmap done: 1 IP address (1 host up) scanned in 1.07 seconds
+
+3:
+~ $ nmap --script=http-title -p 80,443 192.168.1.1Starting Nmap 7.991 ( https://nmap.org ) at 2026-10-03 16:47 -0300
+Nmap scan report for 192.168.1.1                  Host is up (0.0087s latency).                     
+PORT    STATE SERVICE                             80/tcp  open  http                                |_http-title: &#70;&#54;&#50;&#48;&#49;&#66;
+443/tcp open  https                               |_http-title: &#70;&#54;&#50;&#48;&#49;&#66;      
+Nmap done: 1 IP address (1 host up) scanned in 1.82 seconds       
+
+4:
+~ $ nmap --script=http-enum,http-headers -p 80,443 192.168.1.1                                      Starting Nmap 7.991 ( https://nmap.org ) at 2026-10-03 16:48 -0300
+Stats: 0:01:14 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:49 (0:00:24 remaining)                                       Stats: 0:01:15 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:49 (0:00:23 remaining)                                       Stats: 0:01:16 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:49 (0:00:21 remaining)
+Stats: 0:01:17 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:49 (0:00:20 remaining)                                       Stats: 0:01:18 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:49 (0:00:19 remaining)                                       Stats: 0:01:18 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:49 (0:00:19 remaining)
+Stats: 0:01:19 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:49 (0:00:19 remaining)                                       Stats: 0:01:19 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:32 remaining)                                       Stats: 0:01:19 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:31 remaining)
+Stats: 0:01:19 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:31 remaining)                                       Stats: 0:01:19 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:31 remaining)                                       Stats: 0:01:20 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:31 remaining)
+Stats: 0:01:20 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:30 remaining)                                       Stats: 0:01:20 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:30 remaining)                                       Stats: 0:01:20 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:30 remaining)
+Stats: 0:01:20 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:30 remaining)                                       Stats: 0:01:20 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:30 remaining)                                       Stats: 0:01:20 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:30 remaining)
+Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:30 remaining)                                       Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:30 remaining)                                       Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:30 remaining)
+Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)                                       Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)                                       Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)
+Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)                                       Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)                                       Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)
+Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)                                       Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)                                       Stats: 0:01:21 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)
+Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)                                       Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)                                       Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)
+Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:29 remaining)                                       Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)                                       Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)
+Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)                                       Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)                                       Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)
+Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)                                       Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)                                       Stats: 0:01:22 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)
+Stats: 0:01:23 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)                                       Stats: 0:01:23 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)                                       Stats: 0:01:23 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)
+Stats: 0:01:23 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:28 remaining)                                       Stats: 0:01:23 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 75.00% done; ETC: 16:50 (0:00:27 remaining)                                       Stats: 0:01:23 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:27 remaining)
+Stats: 0:01:23 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan                          NSE Timing: About 75.00% done; ETC: 16:50 (0:00:27 remaining)                                       Nmap scan report for 192.168.1.1                  Host is up (0.0069s latency).
+                                                  PORT    STATE SERVICE                             80/tcp  open  http
+| http-headers:                                   |   Connection: close                             |   Cache-Control: no-cache,no-store
+|   Pragma: no-cache                              |   Content-Length: 157703                        |   Set-Cookie: SID=22a2e3fb857ddc3e6cf40121f1312a9abba5c36ebf182042f93bd2ce1352f3a5; PATH=/; HttpOnly; SameSite=strict                               |   Set-Cookie: _TESTCOOKIESUPPORT=1; PATH=/; HttpOnly; SameSite=strict                             |   Server:                                       |   Accept-Ranges: bytes
+|   X-Content-Type-Options: nosniff               |   X-XSS-Protection: 1; mode=block               |   Content-Security-Policy: frame-ancestors 'self'                                                 |   X-Frame-Options: SAMEORIGIN                   |   Content-Type: text/html; charset=Utf-8
+|                                                 |_  (Request type: GET)                           | http-enum:
+|   /manifest.json: Manifest JSON File            |_  /sitecore/shell/sitecore.version.xml: Sitecore.NET login page
+443/tcp open  https
+| http-headers:                                   |   Connection: close
+|   Cache-Control: no-cache,no-store              |   Pragma: no-cache
+|   Content-Length: 157703                        |   Set-Cookie: SID_HTTPS_=0cbf7e691d7e2ce025fd5bedecbc11d2a43d5574a3c5066a4bc824ceb5e05b32; PATH=/; Secure; HttpOnly; SameSite=strict                |   Set-Cookie: _TESTCOOKIESUPPORT_HTTPS_=1; PATH=/; Secure; HttpOnly; SameSite=strict
+|   Server:
+|   Accept-Ranges: bytes
+|   X-Content-Type-Options: nosniff               |   X-XSS-Protection: 1; mode=block
+|   Content-Security-Policy: frame-ancestors 'self'
+|   X-Frame-Options: SAMEORIGIN
+|   Content-Type: text/html; charset=Utf-8
+|
+|_  (Request type: GET)                           
+Nmap done: 1 IP address (1 host up) scanned in 83.70 seconds
